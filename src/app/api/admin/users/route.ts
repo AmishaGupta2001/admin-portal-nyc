@@ -57,8 +57,10 @@ export const POST = handle(async (req: NextRequest) => {
 
   // Keep admin pre-provisioning aligned with the main app signup policy.
   // The database trigger remains authoritative and closes races after this check.
-  const isColumbia = normalizedEmail.split("@").at(-1) === "columbia.edu";
-  if (!isColumbia) {
+  const emailDomain = normalizedEmail.split("@").at(-1);
+  const isAllowedDomain = ["columbia.edu", "barnard.edu"].includes(emailDomain ?? "");
+
+  if (!isAllowedDomain) {
     const { data: emailMatch, error } = await supabaseAdmin
       .from("whitelisted_emails")
       .select("id")
