@@ -84,7 +84,13 @@ export function Sidebar() {
             <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--sidebar-muted)" }}>{group}</div>
             <div className="space-y-0.5">
               {visible.filter((n) => n.group === group).map(({ href, label, icon: Icon }) => {
-                const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
+                const active =
+                    pathname === href ||
+                    (
+                        href !== "/dashboard" &&
+                        href !== "/dashboard/observability" &&
+                        pathname.startsWith(`${href}/`)
+                    );
                 return (
                   <Link
                     key={href}
